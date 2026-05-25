@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>玉石去皮加工机械臂轨迹仿真系统</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>玉石去皮加工机械臂轨迹仿真系统</h1>
+            <div class="status-bar">
+                <span id="connection-status" class="status disconnected">未连接</span>
+                <span id="trajectory-info">轨迹点: 0</span>
+                <span id="current-point">当前位置: (0, 0, 0)</span>
+                <span id="collision-status" class="status safe">无碰撞</span>
+            </div>
+        </header>
+        
+        <main>
+            <div id="canvas-container"></div>
+            
+            <aside class="control-panel">
+                <h2>控制面板</h2>
+                
+                <div class="control-section">
+                    <h3>连接设置</h3>
+                    <button id="btn-connect">连接到 Bridge</button>
+                    <button id="btn-disconnect">断开连接</button>
+                </div>
+                
+                <div class="control-section">
+                    <h3>仿真控制</h3>
+                    <button id="btn-start">开始仿真</button>
+                    <button id="btn-pause">暂停</button>
+                    <button id="btn-reset">重置</button>
+                </div>
+                
+                <div class="control-section">
+                    <h3>显示选项</h3>
+                    <label><input type="checkbox" id="show-rough" checked> 显示原石粗糙表面</label>
+                    <label><input type="checkbox" id="show-safe" checked> 显示玉肉边界</label>
+                    <label><input type="checkbox" id="show-trajectory" checked> 显示轨迹线</label>
+                    <label><input type="checkbox" id="show-tool-path" checked> 显示磨头路径</label>
+                </div>
+                
+                <div class="control-section collision-section">
+                    <h3>安全防护</h3>
+                    <label class="collision-toggle">
+                        <input type="checkbox" id="collision-warning" checked>
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label">原石表皮碰撞红线警告</span>
+                    </label>
+                    <div id="collision-info" class="collision-info">
+                        <p>碰撞点数: <span id="collision-count">0</span></p>
+                        <p class="collision-hint">开启后，检测到轨迹碰撞玉肉层将自动停止仿真并变红警告</p>
+                    </div>
+                </div>
+                
+                <div class="control-section">
+                    <h3>仿真速度</h3>
+                    <input type="range" id="speed-slider" min="0.1" max="3" step="0.1" value="1">
+                    <span id="speed-value">1.0x</span>
+                </div>
+                
+                <div class="control-section">
+                    <h3>机械臂状态</h3>
+                    <div id="joint-angles">
+                        <p>底座: <span id="joint-base">0</span></p>
+                        <p>肩关节: <span id="joint-shoulder">0</span></p>
+                        <p>肘关节: <span id="joint-elbow">0</span></p>
+                        <p>腕关节: <span id="joint-wrist">0</span></p>
+                    </div>
+                </div>
+                
+                <div class="control-section">
+                    <h3>日志</h3>
+                    <div id="log-container"></div>
+                </div>
+            </aside>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
